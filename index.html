@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="질문에 맞는 타로 카드를 직접 뽑고, 카드와 배열의 의미를 읽어 보세요.">
+  <title>달의 서재 — 타로 리딩</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="deck.js"></script>
+  <script defer src="reading.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="./"><span aria-hidden="true">☾</span> 달의 서재</a><a class="nav" href="#reading">타로 리딩</a></div></header>
+  <main>
+    <section class="hero">
+      <div class="hero-text"><div class="eyebrow">✦ &nbsp; MOONLIT TAROT</div><h1>당신의 질문에,<br><em>카드가 말을 걸어요.</em></h1><p>마음에 남은 질문을 적고, 끌리는 카드를 골라 보세요.<br class="desktop"> 질문에 따라 카드의 수와 읽는 자리가 달라집니다.</p></div>
+      <div class="art" aria-hidden="true"><i class="orbit"></i><div class="ornament left tarot-art tarot-art--cups"></div><div class="ornament right tarot-art tarot-art--pentacles"></div><div class="ornament middle tarot-art"></div></div>
+    </section>
+    <section class="panel" id="reading" aria-labelledby="form-title">
+      <div class="eyebrow">✦ &nbsp; YOUR READING</div>
+      <h2 id="form-title">무엇이 궁금한가요?</h2>
+      <form id="question-form">
+        <fieldset><legend>리딩 주제</legend><div class="topics" id="topics"></div></fieldset>
+        <label for="question">나의 질문 <span class="optional">(선택)</span></label>
+        <textarea id="question" maxlength="200" rows="2" placeholder="예: 지금 제게 필요한 조언은 무엇인가요?"></textarea>
+        <label class="depth-label" for="depth">리딩 깊이</label>
+        <select id="depth" name="depth">
+          <option value="auto">자동 추천</option>
+          <option value="standard">기본 · 주제별 1~5장</option>
+          <option value="deep">심층 · 7장</option>
+          <option value="full">상세 · 10장</option>
+        </select>
+        <div class="form-bottom"><p id="spread" aria-live="polite"></p><button class="primary" type="submit">✦ &nbsp; 카드 펼치기</button></div>
+      </form>
+    </section>
+    <section class="panel" id="selection" hidden aria-labelledby="pick-title">
+      <div class="eyebrow">✦ &nbsp; CHOOSE YOUR CARDS</div>
+      <h2 id="pick-title" tabindex="-1">마음이 끌리는 카드를 고르세요</h2>
+      <p>섞어 놓은 78장 중에서 고르세요. 고른 카드를 다시 누르면 선택이 취소됩니다.</p>
+      <div id="choices" class="choices"></div>
+      <div class="pick-actions"><p id="pick-progress" aria-live="polite"></p><button class="primary" id="reveal" disabled>리딩 보기</button></div>
+    </section>
+    <section class="panel" id="results" hidden aria-labelledby="result-title">
+      <div class="eyebrow">✦ &nbsp; YOUR CARDS</div>
+      <h2 id="result-title" tabindex="-1">카드가 전하는 이야기</h2>
+      <p id="asked"></p>
+      <div class="summary"><h3>종합 리딩</h3><div id="summary"></div></div>
+      <div id="interpretations" class="interpretations"></div>
+      <button class="primary" id="reset">새 리딩 시작</button>
+    </section>
+  </main>
+  <footer><span>☾ &nbsp; 달의 서재</span><p>타로는 상징을 통해 생각과 선택을 돌아보는 도구입니다.</p></footer>
+</body>
+</html>
